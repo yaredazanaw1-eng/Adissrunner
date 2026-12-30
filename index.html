@@ -330,7 +330,7 @@ cv.addEventListener('touchend',function(){cv.onpointerup()})}
 <circle cx="89" cy="68" r="3.5" fill="#000"/><circle cx="111" cy="68" r="3.5" fill="#000"/><path d="M88 81Q100 91 112 81" stroke="#fff" stroke-width="4" fill="none"/>
 <rect x="146" y="140" width="42" height="30" rx="4" fill="#d62828"/><path d="M158 140v-8h18v8" stroke="#d62828" stroke-width="5" fill="none"/>
 </svg>
-<h2>ያሬድ ቶሎ ተጫውተህ ወደ ስራስ ተመለስ</h2><p>ለመቀጠል ንካ</p></div>
+<h1 id="say"><span><i style="-webkit-animation-delay:0.8s;animation-delay:0.8s">ያ</i><i style="-webkit-animation-delay:0.91s;animation-delay:0.91s">ሬ</i><i style="-webkit-animation-delay:1.02s;animation-delay:1.02s">ድ</i></span> <span><i style="-webkit-animation-delay:1.13s;animation-delay:1.13s">ቶ</i><i style="-webkit-animation-delay:1.24s;animation-delay:1.24s">ሎ</i></span> <span><i style="-webkit-animation-delay:1.35s;animation-delay:1.35s">ተ</i><i style="-webkit-animation-delay:1.46s;animation-delay:1.46s">ጫ</i><i style="-webkit-animation-delay:1.57s;animation-delay:1.57s">ወ</i><i style="-webkit-animation-delay:1.68s;animation-delay:1.68s">ት</i><i style="-webkit-animation-delay:1.79s;animation-delay:1.79s">ና</i></span> <span><i style="-webkit-animation-delay:1.9s;animation-delay:1.9s">ወ</i><i style="-webkit-animation-delay:2.01s;animation-delay:2.01s">ደ</i></span> <span><i style="-webkit-animation-delay:2.12s;animation-delay:2.12s">ስ</i><i style="-webkit-animation-delay:2.23s;animation-delay:2.23s">ራ</i><i style="-webkit-animation-delay:2.34s;animation-delay:2.34s">ህ</i></span> <span><i style="-webkit-animation-delay:2.45s;animation-delay:2.45s">ተ</i><i style="-webkit-animation-delay:2.56s;animation-delay:2.56s">መ</i><i style="-webkit-animation-delay:2.67s;animation-delay:2.67s">ለ</i><i style="-webkit-animation-delay:2.78s;animation-delay:2.78s">ስ</i></span></h1><button id="go" style="-webkit-animation-delay:3.29s;animation-delay:3.29s">Let's star</button></div>
 <script>
 function $(i){return document.getElementById(i)}
 function load(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
@@ -461,4 +461,13 @@ var queued=0,bIn=input,bUp=update;
 input=function(k){if(k==='u'&&y>0&&state==='play'){queued=.22;return}if(k==='d')queued=0;bIn(k)};
 update=function(dt){bUp(dt);if(queued>0){queued-=dt;if(y===0&&state==='play'){queued=0;bIn('u')}}};
 requestAnimationFrame(loop);</script>
+<style>
+#say{font-size:36px;font-weight:bold;line-height:1.45;color:#ffd23f;padding:0 14px}
+#say span{display:inline-block;white-space:nowrap}
+#say i{display:inline-block;font-style:normal;-webkit-animation:letter .5s ease-out both;animation:letter .5s ease-out both}
+#go{font-size:22px;font-weight:bold;color:#12283f;background:#ffd23f;border:3px solid #fff;border-radius:14px;padding:14px 38px;-webkit-animation:fade .9s ease-in both;animation:fade .9s ease-in both}
+@-webkit-keyframes letter{from{opacity:0;-webkit-transform:translateY(22px) scale(.5)}}@keyframes letter{from{opacity:0;transform:translateY(22px) scale(.5)}}
+@-webkit-keyframes fade{from{opacity:0;visibility:hidden}}@keyframes fade{from{opacity:0;visibility:hidden}}
+</style>
+<script>$('splash').onclick=null;$('go').onclick=function(){unlock();$('splash').style.display='none'};</script>
 </body></html>
