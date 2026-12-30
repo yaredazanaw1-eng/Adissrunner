@@ -83,7 +83,7 @@ function input(k) {
     if (k === 'r')
         lane = Math.min(1, lane + 1);
     if (k === 'u' && y === 0) {
-        vy = 8.5;
+        vy = 9.6;
         slide = 0;
         tone(260, .2, 'square', .1, 620);
     }
@@ -101,7 +101,7 @@ c.onpointerdown = function (e) { unlock(); start = [e.clientX, e.clientY]; if (s
 } };
 c.onpointerup = unlock;
 c.onpointermove = function (e) { if (!start)
-    return; var dx = e.clientX - start[0], dy = e.clientY - start[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) < 28)
+    return; var dx = e.clientX - start[0], dy = e.clientY - start[1]; if (Math.max(Math.abs(dx), Math.abs(dy)) < 16)
     return; input(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd')); start = null; };
 addEventListener('keydown', function (e) { var k = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd', Enter: 'go' }[e.key]; if (k)
     input(k); });
@@ -128,9 +128,9 @@ function update(dt) {
             items.push({ t: 'coin', l: l[2], z: 60 + i * 2 });
         spawn = Math.max(11, speed * .5);
     }
-    x += (lane - x) * Math.min(1, dt * 14);
+    x += (lane - x) * Math.min(1, dt * 24);
     y += vy * dt;
-    vy -= 24 * dt;
+    vy -= 31 * dt;
     if (y <= 0) {
         y = 0;
         vy = 0;
@@ -443,11 +443,11 @@ function walls(){
  for(i=0;i<14;i++){h=H*(.04+(i*37%9)/90);a=i*W/14;g.fillStyle=i%2?'#8ea6bd':'#7d93ab';g.fillRect(a,hz-h,W/17,h);g.fillStyle='#e8f1ff';for(b=hz-h+5;b<hz-6;b+=9)g.fillRect(a+4,b,W/17-8,2)}
  function pt(z,h){return[sx(x0,z),sy(z,h)]}
  function face(col,z1,z2,h1,h2){poly(col,[pt(z1,h1),pt(z2,h1),pt(z2,h2),pt(z1,h2)])}
- for(i=12;i>=0;i--)for(side=-1;side<2;side+=2){
+ for(i=9;i>=0;i--)for(side=-1;side<2;side+=2){
   z=i*5-walk%5;n=Math.max(z,-2.5);f=z+4.7;if(f<-2)continue;
   k=Math.floor(walk/5)+i+(side>0?2:0);h=2.8+(k*7%5)*.45;x0=side*2.5;
   face(WC[k%6],n,f,0,h);face('rgba(0,0,0,.18)',n,f,h-.14,h);
-  for(r=1.25;r<h-.5;r+=.75)for(q=.5;q<4.2;q+=1.3)if(z+q>-2.5)face((k+q*3|0)%4?'#27405c':'#ffe9a3',z+q,z+q+.8,r,r+.42);
+  for(r=1.25;r<h-.5;r+=.75)for(q=.5;q<4.2;q+=1.3)if(z+q>-2.5&&z<26)face((k+q*3|0)%4?'#27405c':'#ffe9a3',z+q,z+q+.8,r,r+.42);
   if(z+.4>-2.5){face('#2a1d16',z+.4,z+4.3,0,.75);face('#f7f0d8',z+1.7,z+2.5,0,.65);
    face(['#e63946','#1d70b8','#2a9d8f','#f4a261'][k%4],z+.2,z+4.5,.75,1.05);
    if(z>1&&z<14)text(SG[k%6],sx(x0,z+2.3),sy(z+2.3,1.12),Math.max(8,22*P(z+2.3)))}
@@ -456,5 +456,9 @@ function walls(){
  for(side=-1;side<2;side+=2){poly('#f2f0e6',[[sx(side*1.6,60),hz],[sx(side*1.67,60),hz],[sx(side*1.67,-2),sy(-2)],[sx(side*1.6,-2),sy(-2)]])}
 }
 </script>
-<script>requestAnimationFrame(loop);</script>
+<script>
+var queued=0,bIn=input,bUp=update;
+input=function(k){if(k==='u'&&y>0&&state==='play'){queued=.22;return}if(k==='d')queued=0;bIn(k)};
+update=function(dt){bUp(dt);if(queued>0){queued-=dt;if(y===0&&state==='play'){queued=0;bIn('u')}}};
+requestAnimationFrame(loop);</script>
 </body></html>
